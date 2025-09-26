@@ -1,0 +1,619 @@
+{
+  "openapi": "3.0.1",
+  "info": {
+    "title": "Project",
+    "version": "1.0"
+  },
+  "paths": {
+    "/api/User": {
+      "get": {
+        "tags": [
+          "User"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "User"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Студенты"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Студенты"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/Студенты"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "User"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Студенты"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Студенты"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/Студенты"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "User"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/User/{id}": {
+      "get": {
+        "tags": [
+          "User"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/WeatherForecast": {
+      "get": {
+        "tags": [
+          "WeatherForecast"
+        ],
+        "operationId": "GetWeatherForecast",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/WeatherForecast"
+                  }
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/WeatherForecast"
+                  }
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/WeatherForecast"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "WeatherForecast": {
+        "type": "object",
+        "properties": {
+          "date": {
+            "type": "string",
+            "format": "date"
+          },
+          "temperatureC": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "temperatureF": {
+            "type": "integer",
+            "format": "int32",
+            "readOnly": true
+          },
+          "summary": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "Группы": {
+        "type": "object",
+        "properties": {
+          "idГруппы": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "название": {
+            "type": "string",
+            "nullable": true
+          },
+          "idСпециальности": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "курс": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "годПоступления": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "idСпециальностиNavigation": {
+            "$ref": "#/components/schemas/Специальности"
+          },
+          "нагрузкаs": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Нагрузка"
+            },
+            "nullable": true
+          },
+          "студентыs": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Студенты"
+            },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "Задания": {
+        "type": "object",
+        "properties": {
+          "idЗадания": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "idОсвобождения": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "idТипаЗадания": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "датаНазначения": {
+            "type": "string",
+            "format": "date"
+          },
+          "срокСдачи": {
+            "type": "string",
+            "format": "date"
+          },
+          "тема": {
+            "type": "string",
+            "nullable": true
+          },
+          "описание": {
+            "type": "string",
+            "nullable": true
+          },
+          "idОсвобожденияNavigation": {
+            "$ref": "#/components/schemas/Освобождения"
+          },
+          "idТипаЗаданияNavigation": {
+            "$ref": "#/components/schemas/ТипыЗаданий"
+          },
+          "оценки": {
+            "$ref": "#/components/schemas/Оценки"
+          }
+        },
+        "additionalProperties": false
+      },
+      "Нагрузка": {
+        "type": "object",
+        "properties": {
+          "idНагрузки": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "idПреподавателя": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "idГруппы": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "семестр": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "учебныйГод": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "idГруппыNavigation": {
+            "$ref": "#/components/schemas/Группы"
+          },
+          "idПреподавателяNavigation": {
+            "$ref": "#/components/schemas/Преподаватели"
+          }
+        },
+        "additionalProperties": false
+      },
+      "Освобождения": {
+        "type": "object",
+        "properties": {
+          "idОсвобождения": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "idСтудента": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "idПричины": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "датаНачала": {
+            "type": "string",
+            "format": "date"
+          },
+          "датаОкончания": {
+            "type": "string",
+            "format": "date"
+          },
+          "номерСправки": {
+            "type": "string",
+            "nullable": true
+          },
+          "кемВыдано": {
+            "type": "string",
+            "nullable": true
+          },
+          "примечание": {
+            "type": "string",
+            "nullable": true
+          },
+          "датаСоздания": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "idПричиныNavigation": {
+            "$ref": "#/components/schemas/ПричиныОсвобождения"
+          },
+          "idСтудентаNavigation": {
+            "$ref": "#/components/schemas/Студенты"
+          },
+          "заданияs": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Задания"
+            },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "Отделения": {
+        "type": "object",
+        "properties": {
+          "idОтделения": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "название": {
+            "type": "string",
+            "nullable": true
+          },
+          "заведующий": {
+            "type": "string",
+            "nullable": true
+          },
+          "датаСоздания": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "специальностиs": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Специальности"
+            },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "Оценки": {
+        "type": "object",
+        "properties": {
+          "idОценки": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "idЗадания": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "балл": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "датаСдачи": {
+            "type": "string",
+            "format": "date"
+          },
+          "комментарий": {
+            "type": "string",
+            "nullable": true
+          },
+          "преподаватель": {
+            "type": "string",
+            "nullable": true
+          },
+          "датаОценки": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "idЗаданияNavigation": {
+            "$ref": "#/components/schemas/Задания"
+          }
+        },
+        "additionalProperties": false
+      },
+      "Преподаватели": {
+        "type": "object",
+        "properties": {
+          "idПреподавателя": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "фамилия": {
+            "type": "string",
+            "nullable": true
+          },
+          "имя": {
+            "type": "string",
+            "nullable": true
+          },
+          "отчество": {
+            "type": "string",
+            "nullable": true
+          },
+          "должность": {
+            "type": "string",
+            "nullable": true
+          },
+          "ставка": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "нагрузкаs": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Нагрузка"
+            },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "ПричиныОсвобождения": {
+        "type": "object",
+        "properties": {
+          "idПричины": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "кодПричины": {
+            "type": "string",
+            "nullable": true
+          },
+          "название": {
+            "type": "string",
+            "nullable": true
+          },
+          "максДней": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "требуетСправку": {
+            "type": "boolean",
+            "nullable": true
+          },
+          "освобожденияs": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Освобождения"
+            },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "Специальности": {
+        "type": "object",
+        "properties": {
+          "idСпециальности": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "кодСпециальности": {
+            "type": "string",
+            "nullable": true
+          },
+          "название": {
+            "type": "string",
+            "nullable": true
+          },
+          "idОтделения": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "idОтделенияNavigation": {
+            "$ref": "#/components/schemas/Отделения"
+          },
+          "группыs": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Группы"
+            },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "Студенты": {
+        "type": "object",
+        "properties": {
+          "idСтудента": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "фамилия": {
+            "type": "string",
+            "nullable": true
+          },
+          "имя": {
+            "type": "string",
+            "nullable": true
+          },
+          "отчество": {
+            "type": "string",
+            "nullable": true
+          },
+          "idГруппы": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "номерЗачетки": {
+            "type": "string",
+            "nullable": true
+          },
+          "телефон": {
+            "type": "string",
+            "nullable": true
+          },
+          "email": {
+            "type": "string",
+            "nullable": true
+          },
+          "датаРегистрации": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "idГруппыNavigation": {
+            "$ref": "#/components/schemas/Группы"
+          },
+          "освобожденияs": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Освобождения"
+            },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "ТипыЗаданий": {
+        "type": "object",
+        "properties": {
+          "idТипаЗадания": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "кодЗадания": {
+            "type": "string",
+            "nullable": true
+          },
+          "название": {
+            "type": "string",
+            "nullable": true
+          },
+          "описание": {
+            "type": "string",
+            "nullable": true
+          },
+          "максБалл": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "заданияs": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Задания"
+            },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  }
+}
